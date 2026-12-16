@@ -1,0 +1,38 @@
+{%- comment -%}
+  Visual placeholder for the theme editor only (request.design_mode).
+  Renders nothing on the storefront.
+
+  Accepts:
+  - ratio: {String} CSS aspect-ratio, '4 / 3' by default (e.g. '4 / 5', '16 / 9')
+  - klass: {String} container classes. Full width unless they set a width (w-20, lg:w-1/2…)
+  - svg: {String} Shopify placeholder name, 'image' by default (e.g. 'lifestyle-1', 'product-1')
+  - tone: {String} 'dark' under light text (cover, video)
+
+  Usage:
+  {% render 'design-placeholder', ratio: '16 / 9', klass: 'absolute inset-0', tone: 'dark' %}
+{%- endcomment -%}
+{%- if request.design_mode -%}
+  {%- liquid
+    assign placeholder_ratio = ratio | default: '4 / 3'
+    assign placeholder_svg = svg | default: 'image'
+    assign placeholder_bg = '#ececec'
+    assign placeholder_style = ''
+    if tone == 'dark'
+      assign placeholder_bg = '#2a2a2a'
+      assign placeholder_style = 'filter: invert(1); opacity: 0.35;'
+    endif
+    assign placeholder_klass = ' ' | append: klass
+    assign placeholder_width = 'w-full'
+    if placeholder_klass contains ' w-' or placeholder_klass contains ':w-'
+      assign placeholder_width = ''
+    endif
+  -%}
+  <div
+    class='{{ klass }} {{ placeholder_width }} block overflow-hidden'
+    style='aspect-ratio: {{ placeholder_ratio }}; background-color: {{ placeholder_bg }}; color: #1a1a1a;'
+    data-design-placeholder>
+    <div class='h-full w-full' style='{{ placeholder_style }}'>
+      {{ placeholder_svg | placeholder_svg_tag: 'h-full w-full object-cover' }}
+    </div>
+  </div>
+{%- endif -%}

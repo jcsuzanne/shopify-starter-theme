@@ -7,6 +7,8 @@
     Without mobile media, the desktop media is used everywhere.
   - klassPicture, klassImg, loading, fetchpriority, parallax, setWidth, setHeight,
     sizes, sizesMobile: passed to render-image / render-video
+  - placeholderRatio, placeholderTone: placeholder shown in the theme editor when every media is blank
+    (see design-placeholder). Nothing is rendered on the storefront.
   Videos are always lazy (<video-detector>): only the one visible in the current breakpoint downloads.
 
   Two images: a single <picture> (the browser downloads only one).
@@ -82,4 +84,6 @@
     setWidth: setWidth,
     setHeight: setHeight
   %}
+{%- elsif request.design_mode -%}
+  {% render 'design-placeholder', ratio: placeholderRatio, klass: klassPicture, tone: placeholderTone %}
 {%- endif -%}

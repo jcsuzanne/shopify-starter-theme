@@ -14,6 +14,8 @@
   - setHeight: {Number} max height rendered for media (converted to a width with the aspect ratio)
   - dataDom: {String} data-dom of <picture>
   - videoDetector, mode, poster: passed to render-video
+  - placeholderRatio, placeholderTone: placeholder shown in the theme editor when media is blank
+    (see design-placeholder). Nothing is rendered on the storefront.
 
   Usage:
   {% render 'render-image', media: section.settings.image, mediaMobile: section.settings.image_mobile, sizes: '(min-width: 1024px) 50vw, 100vw' %}
@@ -120,4 +122,6 @@
       }}
     {%- endif -%}
   </picture>
+{% elsif request.design_mode %}
+  {% render 'design-placeholder', ratio: placeholderRatio, klass: klassPicture, tone: placeholderTone %}
 {% endif %}
