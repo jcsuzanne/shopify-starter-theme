@@ -29,7 +29,8 @@
     "pull-templates": "shopify theme pull --store=jcs-blueprint.myshopify.com --theme=188310552913 --only=templates/* --only=sections/header-group.json",
     "sync-pull": "pnpm pull-config && pnpm pull-locales && pnpm pull-header-group && pnpm pull-templates",
     "clean": "find assets -name 'app.*' \\( -name '*.js' -o -name '*.css' \\) -delete",
-    "make-tree": "tree -L 4 > .docs/project-tree.txt && find . -maxdepth 4 -type f > .docs/files.txt"
+    "make-tree": "tree -L 4 > .docs/project-tree.txt && find . -maxdepth 4 -type f > .docs/files.txt",
+    "rules:devin": "node .devin/sync-rules.mjs"
   },
   "dependencies": {
     "@swup/preload-plugin": "^3.2.12",

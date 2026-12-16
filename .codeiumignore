@@ -1,0 +1,5 @@
+# Devin / Windsurf indexing: noise kept out of the context of Tab and Cascade
+# (.gitignore paths, node_modules and dotfiles are already excluded by default)
+pnpm-lock.yaml
+locales/*.schema.json
+assets/localization-form.js
