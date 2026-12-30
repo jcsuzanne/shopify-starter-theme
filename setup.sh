@@ -193,7 +193,7 @@ create_theme() {
     || die "shopify theme push failed"
   theme_id="$(printf '%s' "$out" | node -e '
     const raw = require("fs").readFileSync(0, "utf8")
-    const hit = raw.match(/"id"\s*:\s*(\d+)/)
+    const hit = raw.match(/"id"\s*:\s*"?(\d+)/)
     if (!hit) process.exit(1)
     process.stdout.write(hit[1])
   ')" || die "Could not read the theme id from: $out"
